@@ -1,0 +1,13 @@
+<small>
+  {{- $copyright := .Site.Copyright -}}
+  {{- $madeWith := .Site.Params.madeWith -}}
+  {{- if $copyright -}}
+    {{- $copyright -}}
+  {{- end -}}
+  {{- if and $copyright $madeWith -}}
+    {{- printf " | " -}}
+  {{- end -}}
+  {{- if $madeWith -}}
+    {{- markdownify $madeWith -}}
+  {{- end -}}
+</small>
